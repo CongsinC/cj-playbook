@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CJ Dynamic Playbook</title>
+<style>
+  :root{
+    --bg:#f5f7fb;
+    --card:#ffffff;
+    --ink:#132238;
+    --muted:#5a6b80;
+    --line:#d9e2ef;
+    --accent:#1f4e78;
+    --good:#1b7f3b;
+    --warn:#b26a00;
+    --bad:#a33a2b;
+    --soft:#eaf2fb;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+  }
+  .wrap{
+    max-width:1024px;
+    margin:0 auto;
+    padding:16px 16px 28px;
+  }
+  .hero{
+    background:linear-gradient(135deg,var(--accent),#2e6ea6);
+    color:#fff;
+    border-radius:18px;
+    padding:18px 18px 16px;
+    box-shadow:0 8px 22px rgba(20,40,70,.16);
+  }
+  h1{font-size:28px; margin:0 0 6px}
+  .sub{font-size:15px; opacity:.95; margin:0}
+  .grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:14px;
+    margin-top:14px;
+  }
+  @media(min-width:900px){
+    .grid{grid-template-columns:360px 1fr;}
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:14px;
+    box-shadow:0 4px 14px rgba(30,55,90,.06);
+  }
+  .card h2{
+    margin:0 0 10px;
+    font-size:18px;
+  }
+  .group-title{
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:var(--muted);
+    margin:4px 0 8px;
+  }
+  .btn-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+  .btn{
+    border:1px solid var(--line);
+    background:#fff;
+    color:var(--ink);
+    border-radius:14px;
+    padding:14px 12px;
+    text-align:left;
+    cursor:pointer;
+    min-height:68px;
+    font-size:15px;
+    font-weight:600;
+    transition:.15s ease;
+    box-shadow:0 1px 0 rgba(0,0,0,.02);
+  }
+  .btn small{
+    display:block;
+    font-weight:500;
+    color:var(--muted);
+    margin-top:3px;
+    font-size:12px;
+  }
+  .btn.active{
+    background:var(--soft);
+    border-color:#9ec1e6;
+    box-shadow:inset 0 0 0 2px #9ec1e6;
+  }
+  .btn:active{transform:scale(.99)}
+  .moment-grid,.hand-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+  }
+  .toggle-row{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .pill{
+    padding:10px 12px;
+    border:1px solid var(--line);
+    background:#fff;
+    border-radius:999px;
+    cursor:pointer;
+    font-weight:600;
+    font-size:14px;
+  }
+  .pill.active{
+    background:var(--soft);
+    border-color:#9ec1e6;
+  }
+  .playbox{
+    display:grid;
+    gap:12px;
+  }
+  .headline{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .badge{
+    background:var(--soft);
+    border:1px solid #b8d3ee;
+    color:var(--accent);
+    padding:7px 10px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:13px;
+  }
+  .pattern{
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:14px;
+    background:#fff;
+  }
+  .pattern h3{
+    margin:0 0 8px;
+    font-size:18px;
+  }
+  .label{
+    display:inline-block;
+    padding:4px 8px;
+    border-radius:999px;
+    font-size:12px;
+    font-weight:700;
+    margin-bottom:8px;
+  }
+  .primary{background:#e7f6eb; color:var(--good);}
+  .backup{background:#fff5e8; color:var(--warn);}
+  .return{background:#eaf2fb; color:var(--accent);}
+  .cue{
+    background:#f8fbff;
+    border-left:4px solid #8eb7df;
+    padding:10px 12px;
+    border-radius:10px;
+    margin-top:10px;
+    font-size:15px;
+  }
+  ul{
+    margin:8px 0 0 18px;
+    padding:0;
+  }
+  li{margin:5px 0}
+  .mental{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:10px;
+  }
+  @media(min-width:700px){
+    .mental{grid-template-columns:1fr 1fr;}
+  }
+  .mental .mini{
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:12px;
+    background:#fff;
+  }
+  .mini h4{
+    margin:0 0 8px;
+    font-size:15px;
+  }
+  .script{
+    font-size:20px;
+    font-weight:800;
+    letter-spacing:.01em;
+    line-height:1.2;
+  }
+  .footer-note{
+    color:var(--muted);
+    font-size:13px;
+    margin-top:8px;
+  }
+  .quick{
+    display:grid;
+    gap:10px;
+  }
+  .quick .row{
+    border:1px dashed var(--line);
+    border-radius:12px;
+    padding:10px 12px;
+    background:#fbfdff;
+  }
+  .danger{color:var(--bad); font-weight:700;}
+  .good{color:var(--good); font-weight:700;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>CJ Dynamic Playbook</h1>
+    <p class="sub">Tap opponent type + point moment, and the best patterns appear instantly. Built for iPad match-day use.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Match Filters</h2>
+
+      <div class="group-title">Opponent Type</div>
+      <div class="btn-grid" id="opponents"></div>
+
+      <div class="group-title" style="margin-top:14px;">Point Situation</div>
+      <div class="moment-grid" id="moments"></div>
+
+      <div class="group-title" style="margin-top:14px;">CJ Serving or Returning</div>
+      <div class="toggle-row" id="phase"></div>
+
+      <div class="group-title" style="margin-top:14px;">Handedness of Opponent</div>
+      <div class="toggle-row" id="handed"></div>
+
+      <div class="footer-note">Use this before big points: identify opponent type → point moment → phase → commit.</div>
+    </div>
+
+    <div class="playbox">
+      <div class="card">
+        <div class="headline">
+          <h2 style="margin:0;">Recommended Pattern</h2>
+          <div class="badge" id="contextBadge">All-Court • Neutral • Serving</div>
+        </div>
+
+        <div class="pattern">
+          <div class="label primary">PRIMARY</div>
+          <h3 id="primaryName">S1 — Wide Serve → Forehand Attack</h3>
+          <div id="primaryDesc">Create space immediately and take the open court with conviction.</div>
+          <ul id="primaryBullets"></ul>
+          <div class="cue" id="primaryCue">Mental cue: “Pull wide → attack open court → commit.”</div>
+        </div>
+
+        <div class="pattern">
+          <div class="label backup">BACKUP</div>
+          <h3 id="backupName">S2 — Body/T Serve → Backhand Control</h3>
+          <div id="backupDesc">Reduce angles, stay organized, and build the point safely.</div>
+          <ul id="backupBullets"></ul>
+          <div class="cue" id="backupCue">Mental cue: “Jam → control → build.”</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Pre-Point Decision System</h2>
+        <div class="mental">
+          <div class="mini">
+            <h4>3-Step Script</h4>
+            <div class="script">Type → Pattern → Commit</div>
+            <div class="footer-note">Example: “Counterpuncher → S1 → commit.”</div>
+          </div>
+          <div class="mini">
+            <h4>Decision Speed Rule</h4>
+            <div><span class="good">Commit</span> beats perfect thinking. Once CJ chooses, <span class="danger">no mid-point change</span>.</div>
+          </div>
+        </div>
+
+        <div class="quick" style="margin-top:12px;">
+          <div class="row"><strong>Pressure default:</strong> On break points and deuce, use the primary pattern unless the opponent is clearly sitting on it.</div>
+          <div class="row"><strong>Serve location reminder:</strong> Under pressure, pick one target early: <span id="locationTip">Wide</span>.</div>
+          <div class="row"><strong>Return reminder:</strong> Against first serves, simplify. Against second serves, step in and take initiative when available.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Pattern Legend</h2>
+        <div class="quick">
+          <div class="row"><strong>S1</strong> = Primary serve pattern under pressure</div>
+          <div class="row"><strong>S2</strong> = Backup serve pattern when CJ wants more stability</div>
+          <div class="row"><strong>R1</strong> = Primary return pattern to gain initiative</div>
+          <div class="row"><strong>R2</strong> = Backup return pattern to neutralize and organize</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const opponentOptions = [
+  {id:'aggressive', label:'Aggressive Baseliner', sub:'Takes time early'},
+  {id:'counter', label:'Counterpuncher', sub:'Extends rallies'},
+  {id:'server', label:'Big Server', sub:'Short points'},
+  {id:'allcourt', label:'All-Court Player', sub:'Balanced + varied'}
+];
+
+const momentOptions = [
+  {id:'neutral', label:'Neutral', sub:'Standard point'},
+  {id:'bpserve', label:'Break Point (Serve)', sub:'CJ serving under pressure'},
+  {id:'bpreturn', label:'Break Point (Return)', sub:'CJ returning under pressure'},
+  {id:'deuce', label:'Deuce', sub:'50/50 pressure point'}
+];
+
+const phaseOptions = [
+  {id:'serve', label:'Serving'},
+  {id:'return', label:'Returning'}
+];
+
+const handOptions = [
+  {id:'righty', label:'Righty'},
+  {id:'lefty', label:'Lefty'}
+];
+
+const playbook = {
+  aggressive: {
+    serve: {
+      neutral: {
+        primary: {
+          name: 'S1 — Body Serve → Forehand Control',
+          desc: 'Jam the returner first. Don’t give easy attack angles.',
+          bullets: [
+            'Body serve first to reduce their timing',
+            'First ball: heavy forehand crosscourt',
+            'Only redirect when fully set'
+          ],
+          cue: 'Mental cue: “Jam → forehand control → commit.”',
+          tip: 'Body'
+        },
+        backup: {
+          name: 'S2 — Wide Serve → Quick Attack',
+          desc: 'Use when the returner starts sitting on body serves.',
+          bullets: [
+            'Show body early, then widen the target',
+            'Attack open court on the +1 ball',
+            'Best if CJ feels early and balanced'
+          ],
+          cue: 'Mental cue: “Widen late → attack space.”'
+        }
+      },
+      bpserve: {
+        primary: {
+          name: 'S1 — Body Serve → Forehand Control',
+          desc: 'Under pressure, take away the returner’s first strike.',
+          bullets: [
+            'Pick body target before bounce',
+            'Compact first ball, no overhitting',
+            'Win with control first, not heroics'
+          ],
+          cue: 'Mental cue: “Body first → organized first ball.”',
+          tip: 'Body'
+        },
+        backup: {
+          name: 'S2 — T Serve → Backhand Crosscourt',
+          desc: 'Safer backup if CJ wants a tighter target and simple rally shape.',
+          bullets: [
+            'Aim center/T to reduce angle',
+            'Backhand crosscourt as default +1',
+            'No late change'
+          ],
+          cue: 'Mental cue: “Center line → backhand shape.”'
+        }
+      },
+      deuce: {
+        primary: {
+          name: 'S1 — Body Serve → Forehand Control',
+          desc: 'Keep the returner jammed and stop them taking over early.',
+          bullets: [
+            'Use same bounce and routine every deuce point',
+            'One target only',
+            'If late, choose control over pace'
+          ],
+          cue: 'Mental cue: “Jam the hands → own the next ball.”',
+          tip: 'Body'
+        },
+        backup: {
+          name: 'S2 — Wide Serve → Quick Attack',
+          desc: 'Secondary option if the opponent crowds body serves.',
+          bullets: [
+            'Show same toss rhythm',
+            'Attack only after clear opening',
+            'Do not force down the line early'
+          ],
+          cue: 'Mental cue: “Create width, then finish.”'
+        }
+      }
+    },
+    return: {
+      neutral: {
+        primary: {
+          name: 'R1 — Deep Crosscourt Neutralize',
+          desc: 'Against an aggressive baseliner, remove their easy first strike.',
+          bullets: [
+            'Prioritize depth over pace',
+            'Default to the safer crosscourt target',
+            'Make them build again'
+          ],
+          cue: 'Mental cue: “Deep → cross → reset.”',
+          tip: 'Middle-to-crosscourt'
+        },
+        backup: {
+          name: 'R2 — Low Block Return',
+          desc: 'Use a compact block if CJ is rushed on first serves.',
+          bullets: [
+            'Short backswing only',
+            'Absorb pace, keep the ball low',
+            'Best versus big first serves'
+          ],
+          cue: 'Mental cue: “See early → block low.”'
+        }
+      },
+      bpreturn: {
+        primary: {
+          name: 'R1 — Deep Crosscourt Neutralize',
+          desc: 'On return pressure points, don’t give them a short ball.',
+          bullets: [
+            'Read toss early',
+            'Compact swing, full commitment',
+            'One simple target'
+          ],
+          cue: 'Mental cue: “Depth first → live in the point.”',
+          tip: 'Crosscourt'
+        },
+        backup: {
+          name: 'R2 — Low Block Return',
+          desc: 'If CJ is late on pace, block and make the next ball playable.',
+          bullets: [
+            'Land split step at contact',
+            'No full cut at a fast first serve',
+            'Trust the block'
+          ],
+          cue: 'Mental cue: “Land → block → compete.”'
+        }
+      },
+      deuce: {
+        primary: {
+          name: 'R1 — Deep Crosscourt Neutralize',
+          desc: 'Use high-margin depth to avoid giving away the point early.',
+          bullets: [
+            'Especially useful on first serves',
+            'If second serve sits up, step in and take space',
+            'Stay out of indecision'
+          ],
+          cue: 'Mental cue: “Deep and early.”',
+          tip: 'Crosscourt'
+        },
+        backup: {
+          name: 'R2 — Low Block Return',
+          desc: 'Backup option when CJ feels rushed or jammed.',
+          bullets: [
+            'Keep contact in front',
+            'Redirect with short shape',
+            'Make them volley or hit one more'
+          ],
+          cue: 'Mental cue: “Compact beats late.”'
+        }
+      }
+    }
+  },
+
+  counter: {
+    serve: {
+      neutral: {
+        primary: {
+          name: 'S1 — Wide Serve → Forehand Open Court',
+          desc: 'Against a counterpuncher, create space early and finish before rallies drag out.',
+          bullets: [
+            'Use width to pull them off the court',
+            'First forehand should be decisive',
+            'Approach if the ball sits up'
+          ],
+          cue: 'Mental cue: “Pull wide → attack space → finish.”',
+          tip: 'Wide'
+        },
+        backup: {
+          name: 'S2 — T Serve → Forehand Inside-Out',
+          desc: 'Secondary option when they start leaning wide.',
+          bullets: [
+            'Take middle/T, then hit to the bigger space',
+            'Good when CJ wants a cleaner look',
+            'Best if forehand is feeling sharp'
+          ],
+          cue: 'Mental cue: “Show middle → open forehand lane.”'
+        }
+      },
+      bpserve: {
+        primary: {
+          name: 'S1 — Wide Serve → Forehand Open Court',
+          desc: 'Use the cleanest first-strike pattern. Don’t let the point become a grind.',
+          bullets: [
+            'Pre-call the wide target',
+            'Forehand to the biggest available space',
+            'Approach if he sees a short reply'
+          ],
+          cue: 'Mental cue: “Width first → finish fast.”',
+          tip: 'Wide'
+        },
+        backup: {
+          name: 'S2 — Body Serve → Forehand Control',
+          desc: 'Backup when the wide serve is not landing or the opponent is reading it.',
+          bullets: [
+            'Use body to buy a more central +1 ball',
+            'Control before acceleration',
+            'No low-percentage redirect'
+          ],
+          cue: 'Mental cue: “Jam → steady forehand.”'
+        }
+      },
+      deuce: {
+        primary: {
+          name: 'S1 — Wide Serve → Forehand Open Court',
+          desc: 'Highest-clarity pattern for CJ versus a retriever.',
+          bullets: [
+            'Keep the decision simple',
+            'If the return is weak, move forward',
+            'Repeat until they prove they can stop it'
+          ],
+          cue: 'Mental cue: “Open them up.”',
+          tip: 'Wide'
+        },
+        backup: {
+          name: 'S2 — T Serve → Forehand Inside-Out',
+          desc: 'Variation when the opponent starts cheating wide.',
+          bullets: [
+            'Same routine, different lane',
+            'Commit early to inside-out',
+            'Do not guide the ball'
+          ],
+          cue: 'Mental cue: “Middle serve, big forehand.”'
+        }
+      }
+    },
+    return: {
+      neutral: {
+        primary: {
+          name: 'R1 — Step In and Attack 2nd Serve',
+          desc: 'Counterpunchers hate losing time. Take initiative early.',
+          bullets: [
+            'Stand inside baseline on weaker second serves',
+            'Hit through the court, not too cute',
+            'Take the middle if unsure'
+          ],
+          cue: 'Mental cue: “Step in → take time.”',
+          tip: 'Middle / early'
+        },
+        backup: {
+          name: 'R2 — Deep Crosscourt Neutralize',
+          desc: 'Use when the first serve is stronger and CJ needs shape first.',
+          bullets: [
+            'Deep crosscourt to organize',
+            'Avoid short angles early',
+            'Reset to neutral on your terms'
+          ],
+          cue: 'Mental cue: “Deep, heavy, organized.”'
+        }
+      },
+      bpreturn: {
+        primary: {
+          name: 'R1 — Step In and Attack 2nd Serve',
+          desc: 'On second serves under pressure, take the point away from the retriever.',
+          bullets: [
+            'Split early and move forward with intent',
+            'Pick one clear target',
+            'If first serve lands, simplify to R2'
+          ],
+          cue: 'Mental cue: “See a second serve? Step in.”',
+          tip: 'Inside baseline'
+        },
+        backup: {
+          name: 'R2 — Deep Crosscourt Neutralize',
+          desc: 'Safe backup against a stronger first serve.',
+          bullets: [
+            'Compact contact',
+            'Depth first',
+            'Build instead of forcing'
+          ],
+          cue: 'Mental cue: “Live in the point.”'
+        }
+      },
+      deuce: {
+        primary: {
+          name: 'R1 — Step In and Attack 2nd Serve',
+          desc: 'When the second serve appears, CJ should own the first move.',
+          bullets: [
+            'No hesitation on attackable second serves',
+            'If return sits up, follow with first forehand',
+            'Pressure with depth if not pace'
+          ],
+          cue: 'Mental cue: “Take it early.”',
+          tip: 'Inside baseline'
+        },
+        backup: {
+          name: 'R2 — Deep Crosscourt Neutralize',
+          desc: 'Use on first serves or when CJ feels late.',
+          bullets: [
+            'Crosscourt shape',
+            'No down-the-line gamble unless fully there',
+            'Trust the longer rally if organized'
+          ],
+          cue: 'Mental cue: “Shape over panic.”'
+        }
+      }
+    }
+  },
+
+  server: {
+    serve: {
+      neutral: {
+        primary: {
+          name: 'S1 — High-% First Serve → +1 Control',
+          desc: 'Against a big server, holding serve cleanly matters more. Prioritize first-strike stability.',
+          bullets: [
+            'Make first-serve percentage a weapon',
+            'Use a central +1 if needed',
+            'Avoid donating double faults or rushed misses'
+          ],
+          cue: 'Mental cue: “High % hold.”',
+          tip: 'Body/T'
+        },
+        backup: {
+          name: 'S2 — Body Serve → Neutral Rally',
+          desc: 'If CJ wants to remove angles and start the point organized.',
+          bullets: [
+            'Jammed return = playable first ball',
+            'Build through backhand shape if needed',
+            'Win the hold battle'
+          ],
+          cue: 'Mental cue: “Jam and hold.”'
+        }
+      },
+      bpserve: {
+        primary: {
+          name: 'S1 — High-% First Serve → +1 Control',
+          desc: 'Break points vs a big server are huge. First job is to land the serve and stay organized.',
+          bullets: [
+            'Pick the most reliable first-serve lane',
+            'Accept a neutral +1 if it keeps control',
+            'No hero serve unless it is truly there'
+          ],
+          cue: 'Mental cue: “Percentage first.”',
+          tip: 'Body/T'
+        },
+        backup: {
+          name: 'S2 — Body Serve → Neutral Rally',
+          desc: 'Use when CJ wants the most stable return shape.',
+          bullets: [
+            'Body target before bounce',
+            'Compact first ball',
+            'No panic acceleration'
+          ],
+          cue: 'Mental cue: “Stable first, then strike.”'
+        }
+      },
+      deuce: {
+        primary: {
+          name: 'S1 — High-% First Serve → +1 Control',
+          desc: 'Against a huge server, every hold matters. Keep it boring and efficient.',
+          bullets: [
+            'Serve percentage over flash',
+            'One calm +1 target',
+            'Force them to beat CJ with a real return'
+          ],
+          cue: 'Mental cue: “Hold with discipline.”',
+          tip: 'Body/T'
+        },
+        backup: {
+          name: 'S2 — Wide Serve → Forehand Space',
+          desc: 'Variation if the returner camps in the middle.',
+          bullets: [
+            'Use selectively',
+            'Only if the wide serve is landing well',
+            'Attack the open lane quickly'
+          ],
+          cue: 'Mental cue: “Make them move first.”'
+        }
+      }
+    },
+    return: {
+      neutral: {
+        primary: {
+          name: 'R1 — Low Block Return to Middle',
+          desc: 'Against pace, simplicity wins. Absorb and start neutral.',
+          bullets: [
+            'Short backswing only',
+            'Aim middle or deep body zones',
+            'Make the big server hit one more shot'
+          ],
+          cue: 'Mental cue: “Land → block → middle.”',
+          tip: 'Middle'
+        },
+        backup: {
+          name: 'R2 — Chip Low Neutral Return',
+          desc: 'Useful when CJ wants more skid and lower contact for the server.',
+          bullets: [
+            'Best if contact is low and rushed',
+            'No full swing needed',
+            'Buy time and disrupt rhythm'
+          ],
+          cue: 'Mental cue: “Chip low, stay alive.”'
+        }
+      },
+      bpreturn: {
+        primary: {
+          name: 'R1 — Low Block Return to Middle',
+          desc: 'Big servers hate when the ball just keeps coming back under pressure.',
+          bullets: [
+            'Center target removes risk',
+            'Compact and early',
+            'Make them play volley or first forehand'
+          ],
+          cue: 'Mental cue: “Put it in their feet.”',
+          tip: 'Middle'
+        },
+        backup: {
+          name: 'R2 — Chip Low Neutral Return',
+          desc: 'Use if CJ is stretched or late on contact.',
+          bullets: [
+            'Lower their next contact point',
+            'Stay disciplined, no panic',
+            'Especially good on body serves'
+          ],
+          cue: 'Mental cue: “Skid and compete.”'
+        }
+      },
+      deuce: {
+        primary: {
+          name: 'R1 — Low Block Return to Middle',
+          desc: 'Lowest-risk clutch return vs pace.',
+          bullets: [
+            'Read toss, split on contact',
+            'Keep hands quiet',
+            'Trust one simple lane'
+          ],
+          cue: 'Mental cue: “Compact under pressure.”',
+          tip: 'Middle'
+        },
+        backup: {
+          name: 'R2 — Chip Low Neutral Return',
+          desc: 'Backup if the first serve is dragging CJ wide or into the body.',
+          bullets: [
+            'Absorb and knife it low',
+            'Recover quickly after contact',
+            'No late cuts'
+          ],
+          cue: 'Mental cue: “Low and recover.”'
+        }
+      }
+    }
+  },
+
+  allcourt: {
+    serve: {
+      neutral: {
+        primary: {
+          name: 'S1 — Wide Serve → Forehand Attack',
+          desc: 'Against a balanced player, start with CJ’s identity pattern.',
+          bullets: [
+            'Create width and own the first strike',
+            'Approach if the return floats',
+            'Repeat until they adjust'
+          ],
+          cue: 'Mental cue: “Wide, open, finish.”',
+          tip: 'Wide'
+        },
+        backup: {
+          name: 'S2 — Mix Body + T Serve',
+          desc: 'Use variety so the opponent never gets one clean read.',
+          bullets: [
+            'Keep the toss and tempo similar',
+            'Choose the lane before the serve',
+            'Use backhand control if needed'
+          ],
+          cue: 'Mental cue: “Vary the lane, keep the routine.”'
+        }
+      },
+      bpserve: {
+        primary: {
+          name: 'S1 — Wide Serve → Forehand Attack',
+          desc: 'Best balance of clarity + initiative on pressure serves.',
+          bullets: [
+            'Pre-call target',
+            'Clear forehand intention',
+            'If ball is short, move forward'
+          ],
+          cue: 'Mental cue: “Open court first.”',
+          tip: 'Wide'
+        },
+        backup: {
+          name: 'S2 — Body Serve → Backhand Control',
+          desc: 'Safer backup if CJ wants less space in the point.',
+          bullets: [
+            'Body to jam',
+            'Backhand crosscourt shape',
+            'Keep it organized'
+          ],
+          cue: 'Mental cue: “Jam then shape.”'
+        }
+      },
+      deuce: {
+        primary: {
+          name: 'S1 — Wide Serve → Forehand Attack',
+          desc: 'Use the most recognizable CJ pattern on deuce points.',
+          bullets: [
+            'One target, one first ball idea',
+            'No late change after toss',
+            'Repeat if it keeps working'
+          ],
+          cue: 'Mental cue: “Simple, fast, decisive.”',
+          tip: 'Wide'
+        },
+        backup: {
+          name: 'S2 — T Serve → Backhand Control',
+          desc: 'Variation if the returner starts leaning wide.',
+          bullets: [
+            'T target with compact intent',
+            'Backhand control before redirection',
+            'Win the shape battle first'
+          ],
+          cue: 'Mental cue: “Middle line, quiet hands.”'
+        }
+      }
+    },
+    return: {
+      neutral: {
+        primary: {
+          name: 'R1 — Mix Attack + Neutral by Serve Quality',
+          desc: 'Versus an all-court player, CJ should adapt based on the incoming serve.',
+          bullets: [
+            'Attack weaker second serves',
+            'Neutralize quality first serves',
+            'Target the weaker wing if obvious'
+          ],
+          cue: 'Mental cue: “Read quality, then choose.”',
+          tip: 'Quality-based'
+        },
+        backup: {
+          name: 'R2 — Deep Crosscourt Return',
+          desc: 'Default shape when the serve is solid and CJ wants instant organization.',
+          bullets: [
+            'Safe lane with margin',
+            'Great on first serves',
+            'Reset the point cleanly'
+          ],
+          cue: 'Mental cue: “Deep cross first.”'
+        }
+      },
+      bpreturn: {
+        primary: {
+          name: 'R1 — Attack 2nd / Neutralize 1st',
+          desc: 'Keep the decision binary so pressure does not create hesitation.',
+          bullets: [
+            'Second serve = step in',
+            'First serve = depth and shape',
+            'Decide before the toss peaks'
+          ],
+          cue: 'Mental cue: “2nd attack, 1st organize.”',
+          tip: 'Quality-based'
+        },
+        backup: {
+          name: 'R2 — Deep Crosscourt Return',
+          desc: 'Safe backup when CJ wants one stable target only.',
+          bullets: [
+            'Crosscourt shape',
+            'Compact hands',
+            'No forced direction change'
+          ],
+          cue: 'Mental cue: “One lane, full commit.”'
+        }
+      },
+      deuce: {
+        primary: {
+          name: 'R1 — Attack 2nd / Neutralize 1st',
+          desc: 'Best simple rule-set for all-court opponents under pressure.',
+          bullets: [
+            'Binary decision removes indecision',
+            'Use feet early on attackable second serves',
+            'Stay compact on stronger first serves'
+          ],
+          cue: 'Mental cue: “Simple read, simple choice.”',
+          tip: 'Quality-based'
+        },
+        backup: {
+          name: 'R2 — Deep Crosscourt Return',
+          desc: 'Use when CJ feels rushed or wants maximum margin.',
+          bullets: [
+            'Deep over flashy',
+            'Crosscourt over forced line change',
+            'Play the longer point if organized'
+          ],
+          cue: 'Mental cue: “Margin wins this point.”'
+        }
+      }
+    }
+  }
+};
+
+const state = {
+  opponent: 'allcourt',
+  moment: 'neutral',
+  phase: 'serve',
+  handed: 'righty'
+};
+
+function buildButtons(targetId, options, key){
+  const el = document.getElementById(targetId);
+  el.innerHTML = '';
+  options.forEach(opt=>{
+    const b = document.createElement('button');
+    b.className = targetId === 'opponents' || targetId === 'moments' ? 'btn' : 'pill';
+    b.innerHTML = targetId === 'opponents' || targetId === 'moments'
+      ? `${opt.label}<small>${opt.sub || ''}</small>` : opt.label;
+    if(state[key] === opt.id) b.classList.add('active');
+    b.onclick = ()=>{ state[key] = opt.id; render(); };
+    el.appendChild(b);
+  });
+}
+
+function applyLeftyAdjustment(text){
+  if(state.handed !== 'lefty') return text;
+  return text
+    .replaceAll('wide', 'wide (adjust for lefty angles)')
+    .replaceAll('Wide', 'Wide (lefty angle)')
+    .replaceAll('crosscourt', 'crosscourt, respecting lefty spin');
+}
+
+function render(){
+  buildButtons('opponents', opponentOptions, 'opponent');
+  buildButtons('moments', momentOptions, 'moment');
+  buildButtons('phase', phaseOptions, 'phase');
+  buildButtons('handed', handOptions, 'handed');
+
+  const pack = playbook[state.opponent][state.phase][state.moment];
+  const primary = pack.primary;
+  const backup = pack.backup;
+
+  document.getElementById('contextBadge').textContent =
+    `${opponentOptions.find(x=>x.id===state.opponent).label} • ${momentOptions.find(x=>x.id===state.moment).label} • ${phaseOptions.find(x=>x.id===state.phase).label}`;
+
+  document.getElementById('primaryName').textContent = primary.name;
+  document.getElementById('primaryDesc').textContent = applyLeftyAdjustment(primary.desc);
+  document.getElementById('primaryBullets').innerHTML = primary.bullets.map(x=>`<li>${applyLeftyAdjustment(x)}</li>`).join('');
+  document.getElementById('primaryCue').textContent = applyLeftyAdjustment(primary.cue);
+
+  document.getElementById('backupName').textContent = backup.name;
+  document.getElementById('backupDesc').textContent = applyLeftyAdjustment(backup.desc);
+  document.getElementById('backupBullets').innerHTML = backup.bullets.map(x=>`<li>${applyLeftyAdjustment(x)}</li>`).join('');
+  document.getElementById('backupCue').textContent = applyLeftyAdjustment(backup.cue);
+
+  const tip = primary.tip || 'Wide';
+  document.getElementById('locationTip').textContent = applyLeftyAdjustment(tip);
+}
+
+render();
+</script>
+</body>
+</html>
